@@ -1,0 +1,9 @@
+@prefix sd: <https://muze.nl/ns/spiral-developer#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix project: <https://github.com/Hoxolotl/solid-birb/spiral/> .
+
+project:WPF-20261203-BIRB-7
+    a sd:WarningProfile ;
+    dcterms:identifier "WPF-20261203-BIRB-7" ;
+    sd:repositoryPath ".spiral/warning-profiles/WPF-20261203-BIRB-7.md" ;
+    sd:status sd:Active .
