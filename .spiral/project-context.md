@@ -20,27 +20,23 @@ Development process: Spiral Developer (methodology repository at `../spiral-deve
 
 ## Intake state
 
-Status: **Incomplete** <!-- Incomplete | Complete | Stale -->
+Status: **Complete**
 
-Human-confirmed complete on: <!-- date / reference, or leave blank while incomplete -->
-
-This is a greenfield project (repository started 2026-12-03 with the Spiral bootstrap). The durable project frame is being established conversationally; no legacy brownfield intake applies.
+Human-confirmed complete on: 2026-12-03, intake conversation recorded as SRC-20261203-BIRB-3; frame interpreted in UND-20261203-BIRB-4; confirmed by the human's choice of "Confirm frame + minimal scaffold" as the first cycle goal (CYC-20261203-BIRB-2).
 
 | Required topic | Disposition | Notes / source |
 |---|---|---|
-| Purpose, users/stakeholders, goals | Pending | |
-| Current posture | Pending | |
-| Important outcomes / metrics | Pending | |
-| Consequential prior decisions / reversibility | Pending | |
-| Invariants / commitments | Pending | |
-| Known / tolerated problems | Pending | |
-| Reliable feedback / reality sources | Pending | |
-| Knowledge gaps / affinity needs | Pending | |
-| Relevant future direction | Pending | |
-| Risk-discovery / metric-profile disposition | Pending | |
-| Integration target / pre-merge validation | Pending | |
-
-<!-- Pending is not a valid final disposition. Unknown / Not relevant / Deferred with reason are valid explicit outcomes. While Status is Incomplete or Stale, surface the remaining Pending topics in every user-visible response while intake remains active. -->
+| Purpose, users/stakeholders, goals | Dispositioned | Solid protocol server ("a solid server", SRC-20261203-BIRB-3; interpretation UND-20261203-BIRB-4). Users: Solid app developers/end users; not further specified |
+| Current posture | Dispositioned | Greenfield — repository started 2026-12-03 with the Spiral bootstrap (root commit `defdc6e`) |
+| Important outcomes / metrics | Dispositioned | Deferred with reason: no metrics defined yet; first outcome is a verifiable scaffold (REQ-20261203-BIRB-5); Solid spec conformance targets are the key future metric, scope TBD |
+| Consequential prior decisions / reversibility | Dispositioned | See table below |
+| Invariants / commitments | Dispositioned | Immutable causal Git history; one `spiral/CYC-*` branch per repository-changing cycle; `main` receives only accepted, validated merges |
+| Known / tolerated problems | Dispositioned | None known — no legacy code |
+| Reliable feedback / reality sources | Dispositioned | Human collaborator (repo owner); `mix test`/`mix compile`; `spiral validate`; future: Solid spec conformance tests |
+| Knowledge gaps / affinity needs | Dispositioned | Solid spec feature scope, storage model, hosting model — see "Areas needing affinity" |
+| Relevant future direction | Dispositioned | Build the Solid server incrementally; exact feature scope decided at next-cycle planning |
+| Risk-discovery / metric-profile disposition | Dispositioned | No bundled risk-discovery/metric profile selected for now; reconsider when feature work starts |
+| Integration target / pre-merge validation | Dispositioned | See "Integration context" below |
 
 ## Integration context
 
@@ -50,108 +46,110 @@ Integration/review boundary: GitHub pull requests against `main` on `origin` (ht
 
 Spiral pre-merge validation: `spiral validate integration --base <main-tip> --head <cycle-tip> --base-branch main --head-branch <cycle-branch>` run locally before proposing integration; CI workflow not yet configured
 
-<!-- Local cycle acceptance means ready to propose for integration. Before merge, validate the actual current target + candidate or the hosting platform's exact prospective merged result. -->
-
 ## Intended users
 
-Pending intake.
+Developers of Solid apps and their end users (Solid pod users). Not yet confirmed in detail — refine when feature scope is chosen.
 
 ## Current direction
 
-Pending intake — Spiral Developer process bootstrapped 2026-12-03; first cycle goal to be agreed with the human.
+Establish a minimal verifiable Elixir/Phoenix scaffold and the confirmed project frame (cycle CYC-20261203-BIRB-2), then plan Solid server feature work.
 
 ## Governing plans / roadmaps
 
 | Plan / durable reference | Authority / status | Current position | Reconsider / review trigger |
 |---|---|---|---|
-| None yet | — | — | — |
-
-<!-- Optional: use when a multi-cycle implementation plan, migration sequence, roadmap, or equivalent human-confirmed direction actually governs future cycle choices. Do not invent a long-range plan for ceremony. Re-read the referenced plan before selecting a next cycle; recent discoveries may revise it but should not silently replace it. -->
+| None yet | — | — | Create a durable plan only when multi-cycle direction is human-confirmed |
 
 ## Project goals and important outcomes
 
-<!-- Include qualitative outcomes as well as metrics. Unknown/unmeasured is a valid state. -->
-
 | Outcome / metric | Why it matters | Desired/acceptable level | Current evidence / unknown |
 |---|---|---|---|
-| | | | |
+| Verifiable base (compiles, tests green) | Every later cycle needs it | `mix test` green on every cycle branch | EVD-20261203-BIRB-10 (cycle CYC-20261203-BIRB-2) |
+| Solid protocol conformance | Core purpose of the project | Unknown — spec feature scope TBD | Unknown |
+| Causal graph validity | Trust-but-verify process integrity | `spiral validate` ok | Passing as of CYC-20261203-BIRB-2 |
 
 ## Project posture
 
-Greenfield — new project, no existing code. This is context, not a maturity score.
+Greenfield, exploratory. New project started 2026-12-03; no existing code.
 
 ## Consequential prior decisions
 
 | Decision / commitment | Why it still matters | Reversibility / exit cost | Source/confidence |
 |---|---|---|---|
-| Adopt Spiral Developer as governing process | Shapes all future cycle work, artifact, and Git-history practice | Reversible; process can be replaced prospectively | Human instruction 2026-12-03 / Explicit |
+| Adopt Spiral Developer as governing process | Shapes all cycle/artifact/Git practice | Reversible prospectively | Human instruction 2026-12-03 / Explicit |
+| Stack: Erlang/OTP >= 27, Elixir >= 1.18.0, Phoenix framework | Constrains all implementation | High exit cost once code exists | SRC-20261203-BIRB-3 / Explicit |
+| Adopt Muze engineering culture (CUL-20261203-BIRB-6) | Shapes underdetermined engineering choices | Defeasible; replaceable | Human decision 2026-12-03 / Explicit |
+| Adopt human-impact-and-epistemic warning profile (WPF-20261203-BIRB-7) | Inspection lens for consequential patterns | Replaceable | Human decision 2026-12-03 / Explicit |
+| License: MIT (assumed, matching methodology repo) | Legal terms of the repo | Changeable but should be settled early | Inferred / flagged for human correction |
 
 ## Core concepts / vocabulary
 
 | Term | Meaning | Source/confidence |
 |---|---|---|
-| | | |
+| Solid server | Server implementing the Solid protocol (linked-data pods) | Inferred from "a solid server" + project name (UND-20261203-BIRB-4) / Evidenced but open to correction |
 
 ## Active engineering culture
 
 | Culture/profile | Version/source | Applicability here | Why active here | Local deviations |
 |---|---|---|---|---|
-| None adopted yet | — | — | Pending human decision | — |
-
-<!-- In Turtle, use sd:adoptsCulture when exact culture-version provenance is materially useful. -->
+| Muze engineering culture | CUL-20261203-BIRB-6 @ commit 67f0761078613f25f2198b9abdf019a5cf633b0f (vendored from methodology repo CUL-MUZE-001) | All solid-birb engineering choices it covers | Human-adopted 2026-12-03 | None yet |
 
 ## Active warning profiles
 
 | Warning profile | Version/source | Applicability here | Why active here | Local deviations |
 |---|---|---|---|---|
-| None adopted yet | — | — | Pending human decision | — |
-
-<!-- In Turtle, use sd:adoptsWarningProfile. Warning profiles are replaceable inspection lenses, not culture or automatic blockers. -->
+| Human impact and epistemic | WPF-20261203-BIRB-7 @ commit 67f0761078613f25f2198b9abdf019a5cf633b0f (vendored from methodology repo WPF-HUMAN-001) | Consequential decisions per its significance gate | Human-adopted 2026-12-03 | None yet |
 
 ## Intake risk-discovery profiles
 
 | Profile / custom lens | Use / exclude / defer | Applicability here | Why |
 |---|---|---|---|
-| Pending human decision | | | |
-
-<!-- Plain Markdown discovery prompts are enough for now. A selected profile does not prove that its candidate risks exist. -->
+| Bundled profiles (`profiles/risk-discovery/*`, `profiles/metrics/*` in methodology repo) | Deferred | Reconsider at feature-cycle planning | No feature work yet; no profile selected |
 
 ## Intake metric profiles
 
 | Profile / custom metric lens | Use / exclude / defer | Applicability here | Why |
 |---|---|---|---|
-| Pending human decision | | | |
+| None selected | Deferred | Reconsider when Solid conformance targets are chosen | Metrics unknown |
 
 ## Important current constraints
 
 | Constraint | Source | Why it matters |
 |---|---|---|
-| Git history is immutable evidence; causal commits are never amended/rebased/squashed | Spiral Developer git-workflow | Preserves causal provenance |
-| Repository-changing cycles work on a `spiral/CYC-*` branch; `main` receives only accepted, validated cycle merges | Spiral Developer git-workflow | Keeps review boundary aligned with agreed cycle goals |
+| Erlang/OTP >= 27, Elixir >= 1.18.0, Phoenix framework | SRC-20261203-BIRB-3 | Toolchain and deps |
+| Git history is immutable evidence; causal commits never amended/rebased/squashed | Spiral Developer git-workflow | Preserves causal provenance |
+| Repository-changing cycles work on a `spiral/CYC-*` branch; `main` receives only accepted, validated cycle merges | Spiral Developer git-workflow | Review boundary |
+| `spiral validate` must pass before causal commits touching Turtle | Spiral Developer causal-validation | Prevents malformed provenance entering history |
 
 ## Important dependencies / external systems
 
 | Dependency | Role | Replaceability/constraint | Review scope |
 |---|---|---|---|
 | spiral-developer methodology repo (`../spiral-developer/`) | Governing process, templates, `spiral` CLI, ontology | Process dependency, not runtime dependency | Re-read relevant docs when process questions arise |
+| hex.pm / Erlang-Ecosystem packages (Phoenix etc.) | Runtime dependencies of the Elixir project | Standard Elixir ecosystem | At each cycle touching deps |
 
 ## Known / tolerated problems and risks
 
 | Concern | Current disposition | Evidence/source | Notes |
 |---|---|---|---|
-| | Accepted / Deferred / Investigate / Unknown | | |
+| Solid spec feature scope undecided | Investigate (next-cycle planning input) | UND-20261203-BIRB-4 remaining uncertainty | Highest-leverage open product question |
+| "a solid server" interpretation could be wrong | Accepted for now, human-correctable | UND-20261203-BIRB-4 | Confirm at cycle evaluation |
 
 ## Reliable feedback / reality sources
 
 | Source | What it can tell us | Limits / freshness |
 |---|---|---|
 | Human collaborator (repo owner) | Intent, priorities, acceptance | Primary authority on meaning of intent |
+| `mix compile` / `mix test` | Build and behavior verification | Local, per-cycle |
+| `spiral validate` | Causal graph integrity | Local, per-commit |
+| Solid specification / conformance tests | Protocol correctness (future) | Not yet wired in |
 
 ## Areas needing affinity / human guidance
 
 | Area | What is poorly understood | Useful people/sources |
 |---|---|---|
-| Whole project | Everything — greenfield; purpose/stack/users not yet established | Human collaborator |
+| Solid protocol feature scope | Which spec parts (storage, WAC, ACP, WebID, notifications), conformance targets | Human collaborator; solidproject.org spec |
+| Storage backend / hosting model | Where pod data lives, deployment target | Human collaborator |
 
 ## Known legacy areas
 
@@ -161,11 +159,16 @@ Greenfield — new project, no existing code. This is context, not a maturity sc
 
 ## Later possibilities
 
-<!-- Record without designing for them now. -->
+- Solid spec conformance test suite integration.
+- Phoenix web interface for pod browsing.
+- CI with Spiral integration validation on GitHub.
 
 ## Durable non-goals
+
+- Not a general-purpose web framework or generic file server; the product boundary is the Solid protocol server.
 
 ## Links
 
 - Methodology: `../spiral-developer/` (README.md, AGENTS.md, docs/)
-- Spiral CLI: `../spiral-developer/bin/spiral.mjs` (run from this repo; allocator state lives in `.git/spiral/`, workspace `BIRB`)
+- Spiral CLI: `../spiral-developer/bin/spiral.mjs` (run from this repo; allocator state in `.git/spiral/`, workspace `BIRB`)
+- Active cycle: CYC-20261203-BIRB-2 on branch `spiral/CYC-20261203-BIRB-2-project-frame-scaffold`
