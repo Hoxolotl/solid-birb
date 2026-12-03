@@ -1,0 +1,21 @@
+@prefix sd: <https://muze.nl/ns/spiral-developer#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix project: <https://github.com/Hoxolotl/solid-birb/spiral/> .
+
+project:DES-20261203-BIRB-8
+    a sd:Design ;
+    dcterms:identifier "DES-20261203-BIRB-8" ;
+    sd:repositoryPath ".spiral/designs/DES-20261203-BIRB-8.md" ;
+    sd:status sd:Active ;
+    sd:satisfies [
+        a sd:ArtifactReference ;
+        sd:artifact project:REQ-20261203-BIRB-5 ;
+        sd:gitCommit "5f2ae8201271bd0fe4ae328f364667788a2b981f" ;
+        sd:fragment "outcome-3"
+    ] ;
+    sd:shapedBy [
+        a sd:ArtifactReference ;
+        sd:artifact project:CUL-20261203-BIRB-6 ;
+        sd:gitCommit "67f0761078613f25f2198b9abdf019a5cf633b0f" ;
+        sd:fragment "simplicity-over-completeness"
+    ] .
