@@ -1,0 +1,25 @@
+@prefix sd: <https://muze.nl/ns/spiral-developer#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix project: <https://github.com/Hoxolotl/solid-birb/spiral/> .
+
+project:IMP-20261203-BIRB-9
+    a sd:Implementation ;
+    dcterms:identifier "IMP-20261203-BIRB-9" ;
+    sd:repositoryPath ".spiral/implementations/IMP-20261203-BIRB-9.md" ;
+    sd:status sd:Active ;
+    sd:implementationLocation "mix.exs" ;
+    sd:implementationLocation "lib/solid_birb.ex#SolidBirb" ;
+    sd:implementationLocation "test/solid_birb_test.exs#SolidBirbTest" ;
+    sd:implementationLocation "README.md" ;
+    sd:implementationLocation "LICENSE" ;
+    sd:implements [
+        a sd:ArtifactReference ;
+        sd:artifact project:DES-20261203-BIRB-8 ;
+        sd:gitCommit "79f990c81b56a2428f4e01a6b99957bb12e0390d"
+    ] ;
+    sd:shapedBy [
+        a sd:ArtifactReference ;
+        sd:artifact project:CUL-20261203-BIRB-6 ;
+        sd:gitCommit "67f0761078613f25f2198b9abdf019a5cf633b0f" ;
+        sd:fragment "simplicity-over-completeness"
+    ] .

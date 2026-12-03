@@ -6,4 +6,14 @@ project:CTX-20261203-BIRB-1
     a sd:ProjectContext ;
     dcterms:identifier "CTX-20261203-BIRB-1" ;
     sd:repositoryPath ".spiral/project-context.md" ;
-    sd:status sd:Active .
+    sd:status sd:Active ;
+    sd:adoptsCulture [
+        a sd:ArtifactReference ;
+        sd:artifact project:CUL-20261203-BIRB-6 ;
+        sd:gitCommit "67f0761078613f25f2198b9abdf019a5cf633b0f"
+    ] ;
+    sd:adoptsWarningProfile [
+        a sd:ArtifactReference ;
+        sd:artifact project:WPF-20261203-BIRB-7 ;
+        sd:gitCommit "67f0761078613f25f2198b9abdf019a5cf633b0f"
+    ] .
