@@ -1,0 +1,15 @@
+@prefix sd: <https://muze.nl/ns/spiral-developer#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix project: <https://github.com/Hoxolotl/solid-birb/spiral/> .
+
+project:UND-20261203-BIRB-14
+    a sd:Understanding ;
+    dcterms:identifier "UND-20261203-BIRB-14" ;
+    sd:repositoryPath ".spiral/understandings/UND-20261203-BIRB-14.md" ;
+    sd:status sd:Active ;
+    sd:provenanceConfidence sd:Evidenced ;
+    sd:interprets [
+        a sd:ArtifactReference ;
+        sd:artifact project:SRC-20261203-BIRB-13 ;
+        sd:gitCommit "b7e64fef2c43c54c39b9346ba4556b3c7b02586c"
+    ] .

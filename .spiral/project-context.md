@@ -52,20 +52,20 @@ Developers of Solid apps and their end users (Solid pod users). Not yet confirme
 
 ## Current direction
 
-Establish a minimal verifiable Elixir/Phoenix scaffold and the confirmed project frame (cycle CYC-20261203-BIRB-2), then plan Solid server feature work.
+Governing roadmap (phases 0–14) recorded; phase 0 complete (HTTP requirements checklist EXT-20261203-BIRB-16, cycle CYC-20261203-BIRB-12). Next: phase 1 — API-only Phoenix skeleton. First meaningful milestone = phases 1–5: a read/write LDP server on local filesystem storage.
 
 ## Governing plans / roadmaps
 
 | Plan / durable reference | Authority / status | Current position | Reconsider / review trigger |
 |---|---|---|---|
-| None yet | — | — | Create a durable plan only when multi-cycle direction is human-confirmed |
+| Phased roadmap, phases 0–14 (SRC-20261203-BIRB-13, interpreted as UND-20261203-BIRB-14) | Human-confirmed 2026-12-03 — governing plan | Phase 0 (spec study) done in CYC-20261203-BIRB-12; next: phase 1 (API-only Phoenix skeleton); first milestone = phases 1–5 | Re-read before every next-cycle selection; revise explicitly, never silently |
 
 ## Project goals and important outcomes
 
 | Outcome / metric | Why it matters | Desired/acceptable level | Current evidence / unknown |
 |---|---|---|---|
 | Verifiable base (compiles, tests green) | Every later cycle needs it | `mix test` green on every cycle branch | EVD-20261203-BIRB-10 (cycle CYC-20261203-BIRB-2) |
-| Solid protocol conformance | Core purpose of the project | Unknown — spec feature scope TBD | Unknown |
+| Solid protocol conformance | Core purpose of the project | Community Solid test suites (solid-contrib) as a later gate (roadmap phase 11) | HTTP surface characterized in EXT-20261203-BIRB-16; suites not yet run |
 | Causal graph validity | Trust-but-verify process integrity | `spiral validate` ok | Passing as of CYC-20261203-BIRB-2 |
 
 ## Project posture
@@ -120,6 +120,7 @@ Greenfield, exploratory. New project started 2026-12-03; no existing code.
 | Git history is immutable evidence; causal commits never amended/rebased/squashed | Spiral Developer git-workflow | Preserves causal provenance |
 | Repository-changing cycles work on a `spiral/CYC-*` branch; `main` receives only accepted, validated cycle merges | Spiral Developer git-workflow | Review boundary |
 | `spiral validate` must pass before causal commits touching Turtle | Spiral Developer causal-validation | Prevents malformed provenance entering history |
+| v1 storage: local filesystem (roadmap phase 3: file-based first; Oxigraph/Postgres only if evidence demands) | SRC-20261203-BIRB-13 | Storage backend choice |
 
 ## Important dependencies / external systems
 
@@ -148,7 +149,7 @@ Greenfield, exploratory. New project started 2026-12-03; no existing code.
 
 | Area | What is poorly understood | Useful people/sources |
 |---|---|---|
-| Solid protocol feature scope | Which spec parts (storage, WAC, ACP, WebID, notifications), conformance targets | Human collaborator; solidproject.org spec |
+| Solid protocol HTTP surface | Characterized for Protocol/WAC/Solid-OIDC (EXT-20261203-BIRB-16); ACP, LDN, and Solid Notifications specs not yet read; LDP referenced but not separately read | EXT-20261203-BIRB-16; spec URLs in SRC-20261203-BIRB-15 |
 | Storage backend / hosting model | Where pod data lives, deployment target | Human collaborator |
 
 ## Known legacy areas
