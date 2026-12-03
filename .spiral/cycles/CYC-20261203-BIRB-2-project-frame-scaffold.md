@@ -80,14 +80,46 @@ Important artifacts / semantic commits produced:
 - CTX-20261203-BIRB-1 revised: intake Complete, frame recorded
 - DES-20261203-BIRB-8 (scaffold design), IMP-20261203-BIRB-9 (scaffold), EVD-20261203-BIRB-10 (verification evidence)
 
-Material implementation decisions or deviations from the initial likely work: (filled during Act)
+Material implementation decisions or deviations from the initial likely work:
 
-Out-of-scope discoveries retained for later: Solid spec feature scope; Phoenix app wiring; CI; storage model.
+- Toolchain installed via mise (Erlang/OTP 29.1.3, Elixir 1.20.5 precompiled) instead of Homebrew, because `/opt/homebrew` is not writable by this user; satisfies the OTP >= 27 / Elixir >= 1.18 constraints.
+- LICENSE assumed MIT with the repo owner as copyright holder — flagged for human correction at evaluation.
+- Phoenix is pinned as a dependency in `mix.exs` but no Phoenix app tree (endpoint/router/assets/DB) was generated — deferred by design.
+
+Semantic commits on this branch: `063bd17` (cycle open), `e86110a` (SRC-20261203-BIRB-3), `fde34f4` (UND-20261203-BIRB-4), `5f2ae82` (REQ-20261203-BIRB-5), `67f0761` (CUL-20261203-BIRB-6 + WPF-20261203-BIRB-7 vendored), `bf5be67` (CTX intake Complete + graph adoptions), `79f990c` (DES-20261203-BIRB-8), `2a4ffd0` (IMP-20261203-BIRB-9 + scaffold), `2ed9674` (EVD-20261203-BIRB-10). Branch/cycle correspondence re-verified (`git branch --show-current`) before every commit.
+
+Out-of-scope discoveries retained for later: Solid spec feature scope (highest-leverage open product question); Phoenix app wiring; CI on GitHub; storage model.
 
 ## Evaluate
 
-(Filled at evaluation.)
+Integrated result against cycle goal:
+
+- Frame confirmed and recorded: CTX-20261203-BIRB-1 intake `Complete` (human-confirmed 2026-12-03); SRC/UND/REQ chain committed.
+- Culture + warning profile vendored and adopted with exact commit references in `project.ttl` (`sd:adoptsCulture` → CUL-20261203-BIRB-6@`67f0761…`, `sd:adoptsWarningProfile` → WPF-20261203-BIRB-7@`67f0761…`).
+- Minimal scaffold landed: `mix.exs` (`:solid_birb`, `elixir ~> 1.18`, `{:phoenix, "~> 1.8"}`), `lib/solid_birb.ex`, smoke test, README, LICENSE, .gitignore, `mix.lock`.
+
+Evidence / acceptance result: EVD-20261203-BIRB-10 — `mix deps.get`, `mix compile --warnings-as-errors`, `mix test` (1 passed), `spiral validate` (11 turtle files, 314 triples) all green on this branch; branch check passed before each commit. Acceptance (ACC-20261203-BIRB-11) pending human evaluation.
+
+Metric or risk movement: "verifiable base" outcome achieved; Solid spec scope remains the main recorded uncertainty (project-context, UND-20261203-BIRB-4).
+
+What changed in our understanding: "a solid server" is interpreted as a Solid protocol server (recorded as interpretation, human-correctable); stack constraints confirmed satisfiable with OTP 29 / Elixir 1.20.5.
+
+Surprises / model mismatches: none material. Homebrew path was not writable in this environment; mise provided the toolchain instead.
+
+Known compromises: MIT license holder assumed (repo owner); Phoenix pinned as dep without app wiring.
+
+Simplification review: scaffold is already minimal (one module, one test); no change warranted.
+
+Unresolved issues within current goal: none.
+
+Candidate next-cycle inputs (surface high-leverage assumptions only when material): decide Solid spec feature scope + conformance target (blocks all feature design); choose storage model; wire Phoenix endpoint/router as first vertical slice; add GitHub CI with Spiral integration validation.
+
+Human evaluation / feedback: pending — presented 2026-12-03 with this branch.
+
+Cycle accepted, still open, or deliberately re-planned: pending human evaluation.
 
 ## Process learning
 
-(Filled at evaluation.)
+- Bootstrapping a greenfield repo works best as: root commit with `.spiral` scaffold + ontology on `main`, then the first cycle on its own branch (this cycle).
+- `spiral validate` needs the `sd:` ontology inside the consuming repo (we copied `ontology/spiral-developer.ttl`); otherwise vocabulary derivation fails.
+- mise precompiled Erlang/Elixir was a fast, reliable toolchain path where Homebrew's prefix is not writable.
