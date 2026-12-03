@@ -1,0 +1,11 @@
+# Elixir build artifacts
+/_build/
+/deps/
+/doc/
+/cover/
+/.elixir_ls/
+*.ez
+
+# Erlang
+erl_crash.dump
+/.fetch
