@@ -114,9 +114,9 @@ Unresolved issues within current goal: none.
 
 Candidate next-cycle inputs (surface high-leverage assumptions only when material): decide Solid spec feature scope + conformance target (blocks all feature design); choose storage model; wire Phoenix endpoint/router as first vertical slice; add GitHub CI with Spiral integration validation.
 
-Human evaluation / feedback: pending — presented 2026-12-03 with this branch.
+Human evaluation / feedback: accepted 2026-12-03 by the repo owner (answer "1" to the acceptance question); acceptance recorded as ACC-20261203-BIRB-11. Flagged assumptions (Solid-protocol interpretation, MIT license holder) stand unless corrected later.
 
-Cycle accepted, still open, or deliberately re-planned: pending human evaluation.
+Cycle accepted, still open, or deliberately re-planned: **accepted 2026-12-03** — ready to propose for integration (push + PR to `main` with prospective integration validation).
 
 ## Process learning
 

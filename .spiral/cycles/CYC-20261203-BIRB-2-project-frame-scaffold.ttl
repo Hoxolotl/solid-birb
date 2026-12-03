@@ -6,4 +6,4 @@ project:CYC-20261203-BIRB-2
     a sd:Cycle ;
     dcterms:identifier "CYC-20261203-BIRB-2" ;
     sd:repositoryPath ".spiral/cycles/CYC-20261203-BIRB-2-project-frame-scaffold.md" ;
-    sd:status sd:Active .
+    sd:status sd:Accepted .
