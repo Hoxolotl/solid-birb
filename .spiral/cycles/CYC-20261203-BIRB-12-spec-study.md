@@ -69,12 +69,48 @@ Phase 0 precedes all build phases and its output (the checklist) is the evaluati
 
 ## Act
 
-(Filled during Act.)
+Important artifacts / semantic commits produced (all on this branch, branch check passed before each):
+
+- `075bf8b` — cycle open (CYC-20261203-BIRB-12)
+- `b7e64fe` — SRC-20261203-BIRB-13 (human roadmap, retained verbatim)
+- `1d7989f` — UND-20261203-BIRB-14 (roadmap = governing plan; phase 0 next; v1 milestone = phases 1–5; storage = filesystem; conformance = community suites later)
+- `85fe190` — SRC-20261203-BIRB-15 (spec set: Solid Protocol v0.11.0 TR 2024-05-12; WAC editor's draft 2026-04-20 v1.1.0; Solid-OIDC editor's draft 2026-07-20)
+- `9428f72` — EXT-20261203-BIRB-16 (HTTP requirements checklist: 63 protocol items P-1..P-63, 35 WAC items W-1..W-35, 21 OIDC items O-1..O-21, discovery/status/header summaries, gap notes)
+- `1a46584` — CTX-20261203-BIRB-1 updated (roadmap recorded as governing plan, current position phase 0, storage + conformance dispositions)
+
+Material implementation decisions or deviations: none — investigation cycle, no product code. Spec extraction was delegated to a child agent reading the full spec dumps; output reviewed and committed as EXT-20261203-BIRB-16. WebID-OIDC's old URL (webid-oidc-spec) blocks automated access; the current editor's draft is at solid.github.io/solid-oidc/ (recorded in SRC-20261203-BIRB-15).
+
+Out-of-scope discoveries retained for later: ACP spec not yet read (Protocol allows WAC and/or ACP); LDN and Solid Notifications Protocol not read (roadmap phase 12); LDP (w3.org/TR/ldp) referenced but not separately read; write success codes (200/201/204) and POST Location not pinned by the specs — decide per LDP/community practice at phase 4 design.
 
 ## Evaluate
 
-(Filled at evaluation.)
+Integrated result against cycle goal:
+
+- Roadmap recorded as the governing plan in project context (CTX-20261203-BIRB-1 @ `1a46584`), position = phase 0.
+- Spec set recorded with exact versions/URLs (SRC-20261203-BIRB-15 @ `85fe190`).
+- HTTP requirements checklist delivered (EXT-20261203-BIRB-16 @ `9428f72`): per-spec tables of methods/headers/status codes with section references, cross-spec discovery mechanisms, status-code and header summaries, and explicit gap list.
+
+Evidence / acceptance result: `spiral validate` ok at every commit (17 turtle files, 360 triples at branch tip); branch/cycle correspondence verified before each commit. Checklist reviewed against the spec dumps by extraction + review. Acceptance pending human evaluation.
+
+Metric or risk movement: the highest-leverage upstream uncertainty (normative HTTP surface) is now characterized and version-pinned; phases 1–5 can be designed against EXT-20261203-BIRB-16 instead of assumptions.
+
+What changed in our understanding: Solid Protocol v0.11.0 removed the Slug requirement; WAC has a newer editor's draft (2026-04-20, v1.1.0) than its TR; Solid-OIDC's current home is solid.github.io/solid-oidc; ACP/LDN/notifications remain unread by design (later phases).
+
+Surprises / model mismatches: none material. Write success codes are genuinely unspecified (gap, not oversight).
+
+Known compromises: checklist covers the three specs the roadmap named; ACP/LDN/notifications deliberately deferred.
+
+Simplification review: no code affected; nothing to simplify.
+
+Unresolved issues within current goal: none.
+
+Candidate next-cycle inputs: phase 1 (API-only Phoenix skeleton, "app boots" evaluation); phase 1 open design choice — `mix phx.new --no-ecto --no-html`-style generation vs a hand-rolled minimal API-only mix project (culture: simplest adequate structure).
+
+Human evaluation / feedback: pending — presented 2026-12-03 with this branch.
+
+Cycle accepted, still open, or deliberately re-planned: pending human evaluation.
 
 ## Process learning
 
-(Filled at evaluation.)
+- Reading long external specs works well by fetching to text and delegating extraction to a child agent with a precise output contract; the result is reviewable and committable as one artifact.
+- Record spec versions/dates at fetch time (SRC) — editor's drafts move; the checklist must know which version each requirement came from.
