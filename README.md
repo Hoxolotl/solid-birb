@@ -21,6 +21,14 @@ mix compile --warnings-as-errors
 mix test
 ```
 
+## Run
+
+```sh
+mix phx.server
+```
+
+Then `curl http://localhost:4000/api/health` returns `{"status":"ok",...}`.
+
 ## Development process
 
 This repository follows the [Spiral Developer](../spiral-developer/) methodology:

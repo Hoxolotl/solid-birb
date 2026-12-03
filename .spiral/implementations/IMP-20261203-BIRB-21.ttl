@@ -1,0 +1,28 @@
+@prefix sd: <https://muze.nl/ns/spiral-developer#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix project: <https://github.com/Hoxolotl/solid-birb/spiral/> .
+
+project:IMP-20261203-BIRB-21
+    a sd:Implementation ;
+    dcterms:identifier "IMP-20261203-BIRB-21" ;
+    sd:repositoryPath ".spiral/implementations/IMP-20261203-BIRB-21.md" ;
+    sd:status sd:Active ;
+    sd:implementationLocation "mix.exs" ;
+    sd:implementationLocation "lib/solid_birb.ex#SolidBirb" ;
+    sd:implementationLocation "lib/solid_birb/application.ex#SolidBirb.Application" ;
+    sd:implementationLocation "lib/solid_birb_web/endpoint.ex#SolidBirbWeb.Endpoint" ;
+    sd:implementationLocation "lib/solid_birb_web/router.ex#SolidBirbWeb.Router" ;
+    sd:implementationLocation "lib/solid_birb_web/controllers/health_controller.ex#SolidBirbWeb.HealthController" ;
+    sd:implementationLocation "config/config.exs" ;
+    sd:implementationLocation "test/solid_birb_web/controllers/health_controller_test.exs" ;
+    sd:implements [
+        a sd:ArtifactReference ;
+        sd:artifact project:DES-20261203-BIRB-20 ;
+        sd:gitCommit "1c6e6a0755e821e55d8825229146f868f57d7f27"
+    ] ;
+    sd:shapedBy [
+        a sd:ArtifactReference ;
+        sd:artifact project:CUL-20261203-BIRB-6 ;
+        sd:gitCommit "67f0761078613f25f2198b9abdf019a5cf633b0f" ;
+        sd:fragment "simplicity-over-completeness"
+    ] .

@@ -2,8 +2,9 @@ defmodule SolidBirb do
   @moduledoc """
   solid-birb — a Solid protocol server built with Elixir/OTP and Phoenix.
 
-  This is the minimal scaffold from cycle CYC-20261203-BIRB-2: no Solid
-  protocol endpoints yet.
+  Contexts and business logic live under `lib/solid_birb/`; the web
+  interface under `lib/solid_birb_web/`. Currently an API-only Phoenix
+  skeleton (roadmap phase 1): no storage, no LDP endpoints yet.
   """
 
   @version "0.1.0"
