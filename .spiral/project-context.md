@@ -52,13 +52,13 @@ Developers of Solid apps and their end users (Solid pod users). Not yet confirme
 
 ## Current direction
 
-Governing roadmap (phases 0–14) recorded; phase 0 complete (HTTP requirements checklist EXT-20261203-BIRB-16, cycle CYC-20261203-BIRB-12). Next: phase 1 — API-only Phoenix skeleton. First meaningful milestone = phases 1–5: a read/write LDP server on local filesystem storage.
+Governing roadmap (phases 0–14) recorded; phases 0–1 complete (checklist EXT-20261203-BIRB-16; API-only Phoenix skeleton IMP-20261203-BIRB-21 boots, `GET /api/health` 200). Next: phase 2 (RDF layer). First meaningful milestone = phases 1–5: a read/write LDP server on local filesystem storage.
 
 ## Governing plans / roadmaps
 
 | Plan / durable reference | Authority / status | Current position | Reconsider / review trigger |
 |---|---|---|---|
-| Phased roadmap, phases 0–14 (SRC-20261203-BIRB-13, interpreted as UND-20261203-BIRB-14) | Human-confirmed 2026-12-03 — governing plan | Phase 0 (spec study) done in CYC-20261203-BIRB-12; next: phase 1 (API-only Phoenix skeleton); first milestone = phases 1–5 | Re-read before every next-cycle selection; revise explicitly, never silently |
+| Phased roadmap, phases 0–14 (SRC-20261203-BIRB-13, interpreted as UND-20261203-BIRB-14) | Human-confirmed 2026-12-03 — governing plan | Phases 0–1 done (CYC-20261203-BIRB-12, CYC-20261203-BIRB-18); next: phase 2 (RDF layer); first milestone = phases 1–5 | Re-read before every next-cycle selection; revise explicitly, never silently |
 
 ## Project goals and important outcomes
 

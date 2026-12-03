@@ -70,12 +70,50 @@ Phase 0 characterized the HTTP surface (EXT-20261203-BIRB-16); phase 1 proves th
 
 ## Act
 
-(Filled during Act.)
+Important artifacts / semantic commits produced (branch check passed before each):
+
+- `f255946` — cycle open (CYC-20261203-BIRB-18) + REQ-20261203-BIRB-19
+- `1c6e6a0` — DES-20261203-BIRB-20 (skeleton design; constrainedBy EXT-16 P-48; shapedBy CUL simplicity-over-completeness)
+- `f05b3fa` — IMP-20261203-BIRB-21 + the skeleton itself (phx_new 1.8.17 API-only tree merged; elixir `~> 1.18`; mime `text/turtle`/`application/ld+json`; `GET /api/health`; tests; adapted AGENTS.md)
+- `042d5df` — EVD-20261203-BIRB-22 (verification transcript)
+
+Material implementation decisions or deviations from the design:
+
+- Generated with `phx_new 1.8.17` into a temp dir and merged (rather than generating in place), because the repo already had the scaffold `mix.exs`/`lib`/`test`; generator's `elixir ~> 1.17` bumped to `~> 1.18` per the human stack constraint; dead `live_view` endpoint config dropped (no LiveView).
+- Root `AGENTS.md` added (adapted from the generator's): Spiral Developer governance on top, applicable Phoenix/Elixir guidelines kept, LiveView/HTML rules removed for this API-only app.
+
+Out-of-scope discoveries retained for later: none new — phases 2–5 as planned; write success codes/POST Location still unpinned by spec (decide at phase 4 per LDP practice).
 
 ## Evaluate
 
-(Filled at evaluation.)
+Integrated result against cycle goal:
+
+- REQ outcome-1: API-only skeleton in place — `lib/solid_birb_web/` (endpoint/Bandit, router with `:api` pipeline, telemetry, error_json) + `lib/solid_birb/application.ex`; no Ecto/HTML/LiveView/assets. Deps: phoenix 1.8.17, jason, bandit, dns_cluster, telemetry_*, pinned in mix.lock.
+- REQ outcome-2: `config :mime, :types` registers `text/turtle` (`.ttl`) and `application/ld+json` (`.jsonld`); asserted in `SolidBirbTest`.
+- REQ outcome-3: `mix compile --warnings-as-errors` clean; `mix test` 5 passed; `mix phx.server` boots and `GET /api/health` → 200 `{"status":"ok","version":"0.1.0","app":"solid-birb"}` (EVD-20261203-BIRB-22).
+- REQ outcome-4: `spiral validate` ok at every commit (23 turtle files, 432 triples at tip `042d5df`); branch/cycle checks passed before each commit.
+
+Evidence / acceptance result: EVD-20261203-BIRB-22 (compile/test/boot/curl transcript). Acceptance pending human evaluation (ACC-20261203-BIRB-23 reserved).
+
+Metric or risk movement: phase 1 done — the stack is proven bootable; the main remaining upstream uncertainty for the milestone is RDF parsing/serialization library choice (phase 2).
+
+What changed in our understanding: phx.new 1.8.17's API-only output is already minimal; the only real adaptations were the Elixir version bump, mime registration, and a health route.
+
+Surprises / model mismatches: none material.
+
+Known compromises: dev-mode boot verification only (localhost:4000); no TLS in dev (spec's https SHOULD/301 rule applies at deployment, phase 13).
+
+Simplification review: skeleton is already the minimal bootable set; pruned dead live_view config. No further change warranted.
+
+Unresolved issues within current goal: none.
+
+Candidate next-cycle inputs: phase 2 — RDF layer (RDF.ex / JSON-LD.ex evaluation, Turtle parse/serialize, internal resource representation); phase 3 — filesystem storage behaviour.
+
+Human evaluation / feedback: pending — presented 2026-12-03 with this branch.
+
+Cycle accepted, still open, or deliberately re-planned: pending human evaluation.
 
 ## Process learning
 
-(Filled at evaluation.)
+- Generating phx.new into a temp dir and merging is cleaner than generating in place when a scaffold already exists.
+- The generator emits an AGENTS.md; for a Spiral-governed repo it must be adapted (process section on top), not kept verbatim.
