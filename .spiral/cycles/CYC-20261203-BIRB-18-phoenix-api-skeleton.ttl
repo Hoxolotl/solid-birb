@@ -1,0 +1,9 @@
+@prefix sd: <https://muze.nl/ns/spiral-developer#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix project: <https://github.com/Hoxolotl/solid-birb/spiral/> .
+
+project:CYC-20261203-BIRB-18
+    a sd:Cycle ;
+    dcterms:identifier "CYC-20261203-BIRB-18" ;
+    sd:repositoryPath ".spiral/cycles/CYC-20261203-BIRB-18-phoenix-api-skeleton.md" ;
+    sd:status sd:Active .
