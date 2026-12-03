@@ -6,4 +6,4 @@ project:CYC-20261203-BIRB-12
     a sd:Cycle ;
     dcterms:identifier "CYC-20261203-BIRB-12" ;
     sd:repositoryPath ".spiral/cycles/CYC-20261203-BIRB-12-spec-study.md" ;
-    sd:status sd:Active .
+    sd:status sd:Accepted .

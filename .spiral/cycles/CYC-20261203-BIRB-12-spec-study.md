@@ -106,9 +106,9 @@ Unresolved issues within current goal: none.
 
 Candidate next-cycle inputs: phase 1 (API-only Phoenix skeleton, "app boots" evaluation); phase 1 open design choice — `mix phx.new --no-ecto --no-html`-style generation vs a hand-rolled minimal API-only mix project (culture: simplest adequate structure).
 
-Human evaluation / feedback: pending — presented 2026-12-03 with this branch.
+Human evaluation / feedback: accepted 2026-12-03 by the repo owner (reviewed the presented evaluation, then confirmed phase 1 as the next cycle); acceptance recorded as ACC-20261203-BIRB-17.
 
-Cycle accepted, still open, or deliberately re-planned: pending human evaluation.
+Cycle accepted, still open, or deliberately re-planned: **accepted 2026-12-03** — ready to propose for integration (push + PR to `main` with prospective integration validation).
 
 ## Process learning
 
